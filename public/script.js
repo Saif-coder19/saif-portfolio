@@ -72,3 +72,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(poin
     card.addEventListener("pointerleave", () => { card.style.transform = ""; });
   });
 }
+
+const portrait = document.querySelector(".portrait-frame img");
+if (portrait) portrait.addEventListener("error", () => portrait.parentElement.classList.add("portrait-fallback"), { once: true });
