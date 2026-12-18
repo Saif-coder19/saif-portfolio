@@ -160,3 +160,66 @@ body:before{background:radial-gradient(ellipse at 72% 20%,rgba(54,103,255,.24),t
 @media(max-width:680px){
   .portrait-frame{width:min(82vw,350px)!important;height:min(105vw,450px)!important;aspect-ratio:7/9!important}
 }
+
+
+/* Cinematic integrated hero — no portrait card, no rectangular crop. */
+:root{--violet:#9b67ff;--purple:#7138d8;--blue:#398dff;--cyan:#73dcff}
+body:before{
+ background:
+ radial-gradient(ellipse at 78% 20%,rgba(47,94,220,.19),transparent 36%),
+ radial-gradient(ellipse at 62% 45%,rgba(119,55,204,.15),transparent 38%),
+ radial-gradient(ellipse at 8% 62%,rgba(24,55,128,.12),transparent 38%),
+ linear-gradient(180deg,#040611,#080719 58%,#050713);
+}
+.gradient-name{background-image:linear-gradient(100deg,#f8f7ff 0%,#9acaff 48%,#b68aff 78%,#7b51df 100%)}
+.button-primary{background:linear-gradient(110deg,#6436dc,#367eff 65%,#46b8ff);box-shadow:0 0 26px rgba(112,67,236,.24)}
+.hero-visual-neon{
+ min-height:630px;overflow:visible;isolation:isolate;
+}
+.hero-visual-neon:before{
+ content:"";position:absolute;z-index:0;width:88%;height:88%;left:6%;top:5%;
+ border-radius:50%;
+ background:radial-gradient(circle at 50% 45%,rgba(47,126,255,.22),rgba(139,61,232,.19) 43%,transparent 73%);
+ filter:blur(40px);animation:nebulaBreathe 8s ease-in-out infinite;
+}
+.hero-visual-neon:after{
+ content:"";position:absolute;z-index:1;width:88%;height:40%;left:6%;top:42%;
+ border:2px solid rgba(111,166,255,.58);border-radius:50%;
+ box-shadow:0 0 18px rgba(64,139,255,.8),0 0 42px rgba(150,76,255,.42),inset 0 0 18px rgba(155,92,255,.24);
+ transform:rotate(-19deg);pointer-events:none;animation:orbitDrift 18s linear infinite;
+}
+.portrait-stage{
+ position:absolute;z-index:2;inset:0;display:grid;place-items:center;
+ width:100%;height:100%;pointer-events:none;
+}
+.portrait-stage img{
+ display:block;width:min(100%,570px);height:100%;max-height:630px;
+ object-fit:contain;object-position:center bottom;
+ border:0;border-radius:0;background:transparent;box-shadow:none;
+ filter:drop-shadow(0 0 22px rgba(69,139,255,.24)) drop-shadow(0 0 35px rgba(146,70,232,.18));
+ mask-image:radial-gradient(ellipse 78% 88% at 50% 49%,#000 66%,rgba(0,0,0,.94) 78%,transparent 100%);
+ -webkit-mask-image:radial-gradient(ellipse 78% 88% at 50% 49%,#000 66%,rgba(0,0,0,.94) 78%,transparent 100%);
+}
+.hero-orbit{z-index:4;animation:orbitDrift 22s linear infinite}
+.orbit-one{width:108%;height:35%;border:2px solid rgba(69,156,255,.76);box-shadow:0 0 16px rgba(54,137,255,.8),inset 0 0 14px rgba(135,87,255,.3);transform:rotate(-24deg)}
+.orbit-two{width:116%;height:52%;border:1px solid rgba(184,111,255,.62);box-shadow:0 0 25px rgba(145,70,255,.35);transform:rotate(31deg);animation-direction:reverse}
+.orbit-three{width:80%;height:92%;border-color:rgba(90,174,255,.3);transform:rotate(67deg);animation-duration:32s}
+.hero-glass-card{z-index:6;border-color:rgba(143,131,255,.48);box-shadow:0 15px 50px rgba(0,0,0,.36),0 0 24px rgba(104,79,255,.18),inset 0 1px rgba(255,255,255,.1)}
+.glass-card-one{right:-2%;top:26%}
+.glass-card-two{left:-3%;bottom:25%}
+@keyframes nebulaBreathe{0%,100%{opacity:.7;transform:scale(.96)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes orbitDrift{to{rotate:360deg}}
+@media(max-width:900px){
+ .hero-visual-neon{min-height:530px}
+ .portrait-stage img{max-height:540px;width:min(100%,500px)}
+}
+@media(max-width:680px){
+ .hero-visual-neon{height:450px;min-height:450px;margin-top:8px}
+ .portrait-stage img{max-height:450px;width:min(100%,390px)}
+ .hero-visual-neon:after{top:43%;height:34%}
+ .glass-card-one{right:-1%;top:20%}
+ .glass-card-two{left:-1%;bottom:16%}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-visual-neon:before,.hero-visual-neon:after,.hero-orbit{animation:none}
+}
