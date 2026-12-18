@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050914">
+  <meta name="description" content="Saif Nizam Alsadeq — Software Engineer building thoughtful digital products and modern software experiences.">
+  <meta name="author" content="Saif Nizam">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Saif Nizam Alsadeq | Software Engineer">
+  <meta property="og:description" content="Engineering the Future, One Line at a Time.">
+  <meta property="og:image" content="/assets/social-preview.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Saif Nizam Alsadeq — Software Engineer</title>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Saif Nizam home">
+      <span class="brand-mark">S<span>.</span></span>
+      <span class="brand-name">SAIF NIZAM</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#work" data-i18n="navWork">Work</a>
+      <a href="#skills" data-i18n="navSkills">Skills</a>
+      <a href="#journey" data-i18n="navJourney">Journey</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch language">عربي</button>
+      <a class="header-cta" href="#contact"><span data-i18n="letsTalk">Let’s talk</span><span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <a href="#about" data-i18n="navAbout">About</a><a href="#work" data-i18n="navWork">Work</a>
+    <a href="#skills" data-i18n="navSkills">Skills</a><a href="#journey" data-i18n="navJourney">Journey</a>
+    <a href="#contact" data-i18n="navContact">Contact</a>
+  </nav>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status-dot"></span><span data-i18n="available">OPEN TO OPPORTUNITIES</span></div>
+        <p class="hero-kicker" data-i18n="heroKicker">SOFTWARE ENGINEER · BUILDER · PROBLEM SOLVER</p>
+        <h1><span data-i18n="heroHello">Hello, I’m</span><br><span class="gradient-name">Saif Nizam</span><span class="hero-period">.</span></h1>
+        <p class="hero-tagline" data-i18n="tagline">Engineering the Future, One Line at a Time.</p>
+        <p class="hero-description" data-i18n="heroDescription">I turn ideas into useful digital products through thoughtful engineering, clean interfaces, and a curiosity for what technology can make possible.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work"><span data-i18n="exploreWork">Explore my work</span><span>↘</span></a>
+          <a class="text-link" href="#contact"><span data-i18n="getInTouch">Get in touch</span><span>↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <div><span class="meta-label" data-i18n="basedIn">BASED IN</span><strong>Jordan</strong></div>
+          <div><span class="meta-label" data-i18n="focus">FOCUS</span><strong data-i18n="focusValue">Software Engineering</strong></div>
+          <div><span class="meta-label" data-i18n="currently">CURRENTLY</span><strong data-i18n="currentlyValue">Building & learning</strong></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract blue planet floating in a star field">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="planet-halo"></div><div class="planet">
+          <div class="planet-land"></div><div class="planet-shine"></div>
+        </div>
+        <div class="planet-ring"></div>
+        <div class="visual-label label-top"><span class="label-dot"></span> DIGITAL UNIVERSE <small>01 / 06</small></div>
+        <div class="visual-label label-bottom"><span>BUILD</span><span>·</span><span>CREATE</span><span>·</span><span>ITERATE</span></div>
+        <div class="floating-chip chip-one"><span class="chip-icon">⌘</span><span>ENGINEERING<br><b>WITH PURPOSE</b></span></div>
+        <div class="floating-chip chip-two"><span class="chip-icon">✳</span><span>IDEAS INTO<br><b>REAL PRODUCTS</b></span></div>
+        <span class="coordinate coord-one">31°57' N<br>35°56' E</span>
+        <span class="coordinate coord-two">FIG. 001 — ORIGIN</span>
+      </div>
+      <a class="scroll-cue" href="#about"><span class="scroll-line"></span><span data-i18n="scrollExplore">SCROLL TO EXPLORE</span></a>
+    </section>
+
+    <section class="intro-strip">
+      <div class="strip-inner"><span data-i18n="stripText">CURIOUS BY NATURE. ENGINEERED TO BUILD.</span><i></i><span>SOFTWARE · PRODUCT · TECHNOLOGY</span><i></i><span>CURIOUS BY NATURE. ENGINEERED TO BUILD.</span></div>
+    </section>
+
+    <section class="section section-about section-shell" id="about">
+      <div class="section-heading reveal"><span class="section-index">01 / ABOUT</span><span class="section-overline" data-i18n="aboutOverline">A LITTLE CONTEXT</span></div>
+      <div class="about-grid">
+        <div class="about-title reveal"><h2 data-i18n="aboutTitle">I enjoy building things that <em>make a difference.</em></h2></div>
+        <div class="about-content reveal">
+          <p class="lead" data-i18n="aboutLead">I’m a Software Engineering student at Philadelphia University, Jordan, with a strong interest in full-stack development and building practical software products.</p>
+          <p data-i18n="aboutBody">I enjoy moving from an idea to a working solution: understanding the problem, shaping the experience, writing maintainable code, and improving it through feedback. I’m continuously developing my skills across web, mobile, cloud, and AI-assisted workflows.</p>
+          <div class="about-facts">
+            <div><span class="fact-number">2027</span><span class="fact-label" data-i18n="expectedGrad">EXPECTED GRADUATION</span></div>
+            <div><span class="fact-number">01<span class="fact-plus">+</span></span><span class="fact-label" data-i18n="mindset">BUILDER MINDSET</span></div>
+            <div><span class="fact-number">∞</span><span class="fact-label" data-i18n="curiosity">CURIOSITY</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-work section-shell" id="work">
+      <div class="section-heading reveal"><span class="section-index">02 / SELECTED WORK</span><span class="section-overline" data-i18n="workOverline">IDEAS MADE TANGIBLE</span></div>
+      <div class="work-intro reveal"><h2 data-i18n="workTitle">Selected <em>projects.</em></h2><p data-i18n="workIntro">A selection of products and concepts I’ve been involved in — from AI-powered workflows to tools designed for real-world needs.</p></div>
+      <div class="project-list">
+        <article class="project-card project-featured reveal">
+          <div class="project-art art-assistant"><div class="art-grid"></div><div class="chat-window"><div class="chat-top"><span></span><span></span><span></span><b>SAHM AI</b></div><div class="chat-bubble bubble-user">I’m looking for a service.</div><div class="chat-bubble bubble-ai">Absolutely. Let’s find the right solution for you.</div><div class="chat-input">Type a message... <span>↗</span></div></div><span class="art-caption">CONVERSATIONAL AI / 001</span></div>
+          <div class="project-info"><div class="project-meta"><span>01 — AI & AUTOMATION</span><span class="project-status"><i></i><span data-i18n="inDevelopment">IN DEVELOPMENT</span></span></div><h3>WhatsApp AI Assistant</h3><p data-i18n="projectAssistant">A business-focused WhatsApp assistant designed to answer customer questions, organize leads, and support smooth handoff to a human team.</p><div class="tag-list"><span>Django</span><span>Python</span><span>WhatsApp API</span><span>AI Integration</span></div><a class="project-link" href="https://github.com/Saif-coder19/WhatsApp_AI_Assistant" target="_blank" rel="noopener"> <span data-i18n="viewRepository">View repository</span><b>↗</b></a></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-art art-talabi"><div class="qr-card"><div class="qr-pattern"></div><b>TALABI</b><small>SCAN · ORDER · TRACK</small></div><div class="order-pill"><i></i> ORDER READY</div><span class="art-caption">SMART RESTAURANT ORDERING / 002</span></div>
+          <div class="project-info"><div class="project-meta"><span>02 — WEB PRODUCT</span><span class="project-status status-concept"><i></i><span data-i18n="conceptStage">CONCEPT / MVP PLANNING</span></span></div><h3>Talabi</h3><p data-i18n="projectTalabi">A QR-based restaurant ordering experience focused on simple ordering, clear order tracking, and practical staff notifications.</p><div class="tag-list"><span>Web App</span><span>QR Ordering</span><span>POS Integration</span><span>Product Design</span></div><span class="project-note" data-i18n="projectNoPublicDemo">Product concept — public demo not available yet.</span></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-art art-disaster"><div class="map-radar"><span class="radar-ring r1"></span><span class="radar-ring r2"></span><span class="radar-ring r3"></span><span class="radar-pin">+</span><span class="radar-sweep"></span></div><div class="alert-card"><span>LIVE REPORT</span><b>Emergency response</b><small>Location-based coordination</small></div><span class="art-caption">CIVIC TECHNOLOGY / 003</span></div>
+          <div class="project-info"><div class="project-meta"><span>03 — MOBILE & SOCIAL IMPACT</span><span class="project-status status-concept"><i></i><span data-i18n="academicProject">ACADEMIC PROJECT</span></span></div><h3>Smart Disaster Management</h3><p data-i18n="projectDisaster">A graduation project concept connecting citizen emergency reports with an authority dashboard, location services, and AI-assisted image analysis.</p><div class="tag-list"><span>Flutter</span><span>Mobile</span><span>Maps</span><span>AI-assisted Analysis</span></div><span class="project-note" data-i18n="projectAcademic">Graduation project — in development.</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-services section-shell" id="services">
+      <div class="section-heading reveal"><span class="section-index">03 / WHAT I DO</span><span class="section-overline" data-i18n="servicesOverline">FROM CONCEPT TO CODE</span></div>
+      <div class="services-head reveal"><h2 data-i18n="servicesTitle">Turning challenges into <em>digital solutions.</em></h2><p data-i18n="servicesIntro">Areas I’m focused on and interested in contributing to through projects and collaboration.</p></div>
+      <div class="services-grid">
+        <article class="service-item reveal"><span class="service-no">01</span><div class="service-symbol">⌘</div><h3 data-i18n="serviceWeb">Web Development</h3><p data-i18n="serviceWebDesc">Responsive websites and web applications built around usability, performance, and maintainable code.</p><span class="service-arrow">↗</span></article>
+        <article class="service-item reveal"><span class="service-no">02</span><div class="service-symbol">▣</div><h3 data-i18n="serviceMobile">Mobile Applications</h3><p data-i18n="serviceMobileDesc">Mobile experiences with Flutter, designed to make useful services accessible on the go.</p><span class="service-arrow">↗</span></article>
+        <article class="service-item reveal"><span class="service-no">03</span><div class="service-symbol">✳</div><h3 data-i18n="serviceAI">AI & Automation</h3><p data-i18n="serviceAIDesc">Practical AI integrations and automated workflows that reduce repetitive work and improve service.</p><span class="service-arrow">↗</span></article>
+        <article class="service-item reveal"><span class="service-no">04</span><div class="service-symbol">⌁</div><h3 data-i18n="serviceBackend">Backend & APIs</h3><p data-i18n="serviceBackendDesc">Backend services, REST APIs, data modeling, and integrations that connect product experiences.</p><span class="service-arrow">↗</span></article>
+      </div>
+    </section>
+
+    <section class="section section-skills section-shell" id="skills">
+      <div class="section-heading reveal"><span class="section-index">04 / TOOLKIT</span><span class="section-overline" data-i18n="skillsOverline">TOOLS I BUILD WITH</span></div>
+      <div class="skills-layout">
+        <div class="skills-title reveal"><h2 data-i18n="skillsTitle">A growing <em>toolkit.</em></h2><p data-i18n="skillsIntro">The technologies and practices I’m learning and applying as I build software.</p></div>
+        <div class="skill-groups">
+          <div class="skill-group reveal"><div class="skill-group-head"><span>01</span><h3 data-i18n="skillLanguages">Languages</h3></div><div class="skill-pills"><span>Python</span><span>JavaScript</span><span>Dart</span><span>HTML</span><span>CSS</span><span>SQL</span></div></div>
+          <div class="skill-group reveal"><div class="skill-group-head"><span>02</span><h3 data-i18n="skillFrameworks">Frameworks & Development</h3></div><div class="skill-pills"><span>Django</span><span>Django REST Framework</span><span>Flutter</span><span>REST APIs</span></div></div>
+          <div class="skill-group reveal"><div class="skill-group-head"><span>03</span><h3 data-i18n="skillTools">Tools & Platforms</h3></div><div class="skill-pills"><span>Git</span><span>GitHub</span><span>Cloudflare</span><span>VS Code</span><span>PostgreSQL</span><span>SQLite</span></div></div>
+          <div class="skill-group reveal"><div class="skill-group-head"><span>04</span><h3 data-i18n="skillWorkflow">AI & Workflow</h3></div><div class="skill-pills"><span>AI-assisted Development</span><span>Prompting</span><span>Automation</span><span>Technical Documentation</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-journey section-shell" id="journey">
+      <div class="section-heading reveal"><span class="section-index">05 / THE JOURNEY</span><span class="section-overline" data-i18n="journeyOverline">LEARNING · BUILDING · LEADING</span></div>
+      <div class="journey-grid">
+        <div class="journey-column reveal"><h2 data-i18n="experienceTitle">Experience & <em>community.</em></h2>
+          <div class="timeline">
+            <article class="timeline-item"><span class="timeline-dot"></span><span class="timeline-type" data-i18n="coFounder">CO-FOUNDER</span><h3>BitBugIT</h3><p data-i18n="bitbugDesc">Co-founding experience focused on turning technology ideas into practical digital solutions and collaborating on product direction.</p></article>
+            <article class="timeline-item"><span class="timeline-dot"></span><span class="timeline-type" data-i18n="technologyWork">TECHNOLOGY & PRODUCT WORK</span><h3>SAHM Technologies</h3><p data-i18n="sahmDesc">Contributing to software products and AI-enabled business workflows, including the SAHM WhatsApp assistant.</p></article>
+            <article class="timeline-item"><span class="timeline-dot"></span><span class="timeline-type" data-i18n="marketingRole">MARKETING MEMBER</span><h3>AIESEC</h3><p data-i18n="aiesecDesc">Developing communication, teamwork, outreach, and marketing skills through a collaborative student organization.</p></article>
+          </div>
+        </div>
+        <div class="journey-column education-column reveal"><h2 data-i18n="educationTitle">Education & <em>learning.</em></h2>
+          <div class="education-card"><span class="edu-icon">✳</span><span class="timeline-type" data-i18n="currentEducation">CURRENT EDUCATION</span><h3>Philadelphia University</h3><p data-i18n="degree">B.Sc. in Software Engineering</p><div class="edu-bottom"><span>Jordan</span><span>2027 · <span data-i18n="expected">Expected</span></span></div></div>
+          <div class="learning-card"><span class="timeline-type" data-i18n="professionalLearning">PROFESSIONAL LEARNING</span><h3>Meta Full-Stack Developer</h3><p data-i18n="metaCourse">Professional Certificate pathway — in progress.</p><div class="learning-divider"></div><h3 data-i18n="flutterLearning">Flutter & Mobile Development</h3><p data-i18n="flutterCourse">Coursework and hands-on learning in Flutter and Dart.</p></div>
+        </div>
+      </div>
+      <div class="leadership-band reveal"><div><span class="section-overline" data-i18n="leadershipOverline">BEYOND THE CODE</span><h2 data-i18n="leadershipTitle">Good software is built by <em>good teams.</em></h2></div><p data-i18n="leadershipDesc">I value ownership, clear communication, curiosity, and learning with others. My involvement in student organizations and early-stage ventures continues to shape how I collaborate and lead.</p></div>
+    </section>
+
+    <section class="section section-contact section-shell" id="contact">
+      <div class="contact-orbit" aria-hidden="true"></div>
+      <div class="section-heading reveal"><span class="section-index">06 / CONTACT</span><span class="section-overline" data-i18n="contactOverline">HAVE A GOOD IDEA?</span></div>
+      <div class="contact-grid">
+        <div class="contact-copy reveal"><h2 data-i18n="contactTitle">Let’s build something <em>meaningful.</em></h2><p data-i18n="contactIntro">Have a role, a project, or an idea you’d like to discuss? I’d be happy to hear from you.</p>
+          <div class="contact-links">
+            <a href="mailto:saif.nizam2013@gmail.com" data-contact="email"><span class="contact-link-label">EMAIL</span><strong>saif.nizam2013@gmail.com</strong><b>↗</b></a>
+            <a href="https://github.com/Saif-coder19" target="_blank" rel="noopener"><span class="contact-link-label">GITHUB</span><strong>github.com/Saif-coder19</strong><b>↗</b></a>
+            <a href="https://www.linkedin.com/in/saif-alsadeq-155b06357/" target="_blank" rel="noopener"><span class="contact-link-label">LINKEDIN</span><strong>linkedin.com/in/saif-alsadeq</strong><b>↗</b></a>
+            <a href="https://wa.me/962796212850" target="_blank" rel="noopener"><span class="contact-link-label">WHATSAPP</span><strong>+962 7 9621 2850</strong><b>↗</b></a>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm">
+          <div class="form-top"><span data-i18n="sendMessage">SEND A MESSAGE</span><span>↘</span></div>
+          <label><span data-i18n="yourName">YOUR NAME</span><input name="name" type="text" autocomplete="name" required maxlength="80" placeholder="John Doe"></label>
+          <label><span data-i18n="yourEmail">YOUR EMAIL</span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="john@example.com"></label>
+          <label><span data-i18n="yourMessage">MESSAGE</span><textarea name="message" rows="4" required maxlength="3000" placeholder="Tell me a little about your idea..."></textarea></label>
+          <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="button button-primary form-submit" type="submit"><span data-i18n="sendButton">Send message</span><span>↗</span></button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite" data-i18n="formHint">Messages are sent securely once the email service is configured.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a class="brand" href="#home"><span class="brand-mark">S<span>.</span></span><span class="brand-name">SAIF NIZAM</span></a>
+    <span class="footer-note" data-i18n="footerNote">Designed with curiosity. Built with purpose.</span>
+    <a href="#home" class="back-top"><span data-i18n="backTop">BACK TO TOP</span> ↑</a>
+    <span class="copyright">© <span id="year"></span> SAIF NIZAM</span>
+  </footer>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
