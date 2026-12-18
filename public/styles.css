@@ -96,3 +96,6 @@ body:before{background:radial-gradient(ellipse at 78% 8%,rgba(123,52,255,.22),tr
 html[dir="rtl"] .hero-coordinate-one{right:auto;left:4%}html[dir="rtl"] .hero-coordinate-two{left:auto;right:9%}
 @media(prefers-reduced-motion:reduce){.hero-orbit.orbit-two,.hero-glass-card{animation:none}}
 .hero-visual-neon .portrait-frame{transform:translate(var(--pointer-x,0),var(--pointer-y,0))}
+.portrait-monogram{display:none;position:absolute;inset:0;place-items:center;font:800 clamp(72px,10vw,120px) var(--font);letter-spacing:-.1em;color:#f5edff;text-shadow:0 0 30px #8b5cf6,0 0 65px #347dff;background:radial-gradient(circle at 32% 28%,#375bb3,#24134e 58%,#090817)}
+.portrait-fallback .portrait-monogram{display:grid}
+.portrait-fallback img{display:none}
