@@ -261,7 +261,7 @@
   const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
   tl.from(".hw-in", { yPercent: 12, opacity: 0, duration: 1 })
     .from(".hero-portrait", { y: 30, opacity: 0, duration: 1 }, "-=.8")
-    .from([".hero-kicker", ".hero-role > *", ".hero-pitch > *", ".scroll-cue"], { y: 12, opacity: 0, duration: .7, stagger: .05 }, "-=.7");
+    .from([".hero-kicker", ".hero-role > *", ".hero-pitch > *"], { y: 12, opacity: 0, duration: .7, stagger: .05 }, "-=.7");
 
   const mm = gsap.matchMedia();
   const desktop = "(min-width: 901px) and (pointer: fine)";
