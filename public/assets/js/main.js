@@ -276,7 +276,6 @@
   // hero pointer parallax (fine pointers only, ignored while the hero is off-screen)
   if (window.matchMedia(desktop).matches) {
     const hero = $(".hero");
-    const qx = gsap.quickTo(".hero-portrait img", "x", { duration: .9, ease: "power3" });
     const qw = gsap.quickTo(".hw-in", "x", { duration: 1.2, ease: "power3" });
     const qg = gsap.quickTo(".g1", "x", { duration: 1.6, ease: "power3" });
     let heroVisible = true;
@@ -284,7 +283,7 @@
     hero.addEventListener("pointermove", (e) => {
       if (!heroVisible) return;
       const nx = e.clientX / innerWidth - .5;
-      qx(nx * 6); qw(nx * -12); qg(nx * 20);
+      qw(nx * -12); qg(nx * 20);
     }, { passive: true });
     // magnetic buttons
     $$(".magnetic").forEach((b) => {
