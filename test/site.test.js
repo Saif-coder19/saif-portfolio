@@ -53,3 +53,9 @@ test("no projects section and no old-site leftovers", () => {
   const files = readdirSync(new URL("assets/img/", root));
   assert.deepEqual(files.filter((f) => /space|profile|social-preview/.test(f)), []);
 });
+
+test("services are the four merged items and the name has no trailing dot", () => {
+  const titles = [...html.matchAll(/data-i18n="svc\.t\d">([^<]+)</g)].map((m) => m[1]);
+  assert.deepEqual(titles, ["Full-Stack &amp; Web Development", "Mobile App Development", "AI Integration &amp; Automation", "Custom Software Solutions"]);
+  assert.doesNotMatch(html, /Alsadeq<span>\.<\/span>/);
+});

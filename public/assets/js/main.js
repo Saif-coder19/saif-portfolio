@@ -28,6 +28,13 @@
     $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
     $$("[data-i18n-alt]").forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
     $$("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+    $$("[data-i18n-tags]").forEach((ul) => {
+      const items = $$("li", ul);
+      if (!ul.dataset.en) ul.dataset.en = JSON.stringify(items.map((li) => li.textContent));
+      const en = JSON.parse(ul.dataset.en);
+      const ar = lang === "ar" && I18N.svcTagsAr && I18N.svcTagsAr[ul.dataset.i18nTags];
+      items.forEach((li, k) => { li.textContent = ar && ar[k] ? ar[k] : en[k]; });
+    });
     const toggle = $("[data-lang-toggle]");
     toggle.setAttribute("aria-label", lang === "ar" ? "Switch language to English" : "التبديل إلى العربية");
     toggle.setAttribute("lang", lang === "ar" ? "en" : "ar");
@@ -91,8 +98,8 @@
       list.appendChild(li);
     });
     if (animate && motion) {
-      window.gsap.fromTo(list.children, { y: 26, opacity: 0, scale: .94 }, { y: 0, opacity: 1, scale: 1, duration: .7, ease: "power3.out", stagger: .06 });
-      window.gsap.fromTo(note, { opacity: 0 }, { opacity: 1, duration: .5 });
+      window.gsap.fromTo(list.children, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: "power2.out", stagger: .03 });
+      window.gsap.fromTo(note, { opacity: 0 }, { opacity: 1, duration: .35 });
     }
   }
   function selectTab(idx, focus) {
@@ -251,10 +258,10 @@
   gsap.registerPlugin(ScrollTrigger);
 
   // hero intro
-  const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-  tl.from(".hw-in", { yPercent: 40, opacity: 0, duration: 1.6, ease: "power4.out" })
-    .from(".hero-portrait", { y: 120, opacity: 0, duration: 1.6 }, "-=1.3")
-    .from([".hero-kicker", ".hero-role > *", ".hero-pitch > *", ".scroll-cue"], { y: 24, opacity: 0, duration: 1, stagger: .06 }, "-=1.1");
+  const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  tl.from(".hw-in", { yPercent: 12, opacity: 0, duration: 1 })
+    .from(".hero-portrait", { y: 30, opacity: 0, duration: 1 }, "-=.8")
+    .from([".hero-kicker", ".hero-role > *", ".hero-pitch > *", ".scroll-cue"], { y: 12, opacity: 0, duration: .7, stagger: .05 }, "-=.7");
 
   const mm = gsap.matchMedia();
   const desktop = "(min-width: 901px) and (pointer: fine)";
@@ -262,8 +269,8 @@
   // hero scroll parallax: one scrubbed timeline, desktop only
   mm.add(desktop, () => {
     gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .4 } })
-      .to(".hero-word", { yPercent: 24, ease: "none" }, 0)
-      .to(".hero-portrait", { y: 70, ease: "none" }, 0);
+      .to(".hero-word", { yPercent: 10, ease: "none" }, 0)
+      .to(".hero-portrait", { y: 30, ease: "none" }, 0);
   });
 
   // hero pointer parallax (fine pointers only, ignored while the hero is off-screen)
@@ -277,13 +284,13 @@
     hero.addEventListener("pointermove", (e) => {
       if (!heroVisible) return;
       const nx = e.clientX / innerWidth - .5;
-      qx(nx * 18); qw(nx * -36); qg(nx * 60);
+      qx(nx * 6); qw(nx * -12); qg(nx * 20);
     }, { passive: true });
     // magnetic buttons
     $$(".magnetic").forEach((b) => {
       const mx = gsap.quickTo(b, "x", { duration: .5, ease: "power3" });
       const my = gsap.quickTo(b, "y", { duration: .5, ease: "power3" });
-      b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .25); my((e.clientY - r.top - r.height / 2) * .35); });
+      b.addEventListener("pointermove", (e) => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .08); my((e.clientY - r.top - r.height / 2) * .1); });
       b.addEventListener("pointerleave", () => { mx(0); my(0); });
     });
   }
@@ -294,25 +301,24 @@
       trigger: el, start: "top 85%", once: true,
       onEnter: () => {
         el.dataset.revealed = "1";
-        gsap.to($$(".split-line > span", el), { yPercent: 0, duration: 1.2, ease: "expo.out", stagger: .08 });
+        gsap.to($$(".split-line > span", el), { yPercent: 0, duration: .8, ease: "power3.out", stagger: .05 });
       }
     });
   });
 
   // generic reveals
   const revealEls = ".about-text, .svc, .skill-tabs, .skill-panel, .tl, .edu, .sahm-copy > *, .focus li, .mail-row, .mail-btn, .channels li, .contact .lede, .section-head .lede";
-  gsap.set(revealEls, { y: 40, opacity: 0 });
+  gsap.set(revealEls, { y: 16, opacity: 0 });
   ScrollTrigger.batch(revealEls, {
     start: "top 92%", once: true,
-    onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: .07, overwrite: true, clearProps: "transform" })
+    onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: .7, ease: "power2.out", stagger: .05, overwrite: true, clearProps: "transform" })
   });
 
-  // about image mask reveal + parallax
-  gsap.fromTo(".about-photo", { y: 60, autoAlpha: 0, scale: .96 }, { y: 0, autoAlpha: 1, scale: 1, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".about-photo", start: "top 85%", once: true } });
-  gsap.fromTo(".about-photo img", { scale: 1.08 }, { scale: 1, duration: 1.8, ease: "expo.out", scrollTrigger: { trigger: ".about-photo", start: "top 85%", once: true } });
+  // about photo: short fade-up
+  gsap.fromTo(".about-photo", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, ease: "power2.out", scrollTrigger: { trigger: ".about-photo", start: "top 85%", once: true } });
 
   // SAHM wordmark
-  gsap.fromTo(".sahm-word span[aria-hidden]", { xPercent: -8, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: ".sahm", start: "top 70%", once: true } });
+  gsap.fromTo(".sahm-word span[aria-hidden]", { xPercent: -3, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 1, ease: "power2.out", scrollTrigger: { trigger: ".sahm", start: "top 70%", once: true } });
 
   // approach pinned story
   const steps = $$(".step");
@@ -326,8 +332,8 @@
     steps.forEach((s, j) => s.classList.toggle("is-active", j === i));
     if (stepCount) stepCount.textContent = "0" + (i + 1);
     gsap.killTweensOf([prev, next]);
-    gsap.to(prev, { autoAlpha: 0, y: -60 * dir, scale: .96, duration: .6, ease: "power3.in" });
-    gsap.fromTo(next, { autoAlpha: 0, y: 80 * dir, scale: 1.04 }, { autoAlpha: 1, y: 0, scale: 1, duration: .9, ease: "expo.out", delay: .15 });
+    gsap.to(prev, { autoAlpha: 0, y: -20 * dir, duration: .35, ease: "power2.in" });
+    gsap.fromTo(next, { autoAlpha: 0, y: 24 * dir }, { autoAlpha: 1, y: 0, duration: .55, ease: "power2.out", delay: .1 });
   }
   gsap.set(steps, { autoAlpha: 0 });
   gsap.set(steps[0], { autoAlpha: 1 });
