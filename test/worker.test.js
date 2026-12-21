@@ -9,7 +9,7 @@ const post = (body, headers = {}) => new Request(URL_, {
   headers: { "Content-Type": "application/json", Origin: "https://saif-portfolio.example.workers.dev", "CF-Connecting-IP": String(Math.random()), ...headers },
   body: JSON.stringify(body)
 });
-const env = { RESEND_API_KEY: "re_test", FROM_EMAIL: "Portfolio <hi@example.com>" };
+const env = { RESEND_API_KEY: "re_test" };
 
 test("GET reports whether the form is configured", async () => {
   assert.deepEqual(await (await handleContact(new Request(URL_), {})).json(), { enabled: false });
@@ -54,6 +54,7 @@ test("sends through Resend and reports provider failures", async () => {
   assert.deepEqual(sent.body.to, ["saif.nizam2013@gmail.com"]);
   assert.equal(sent.body.reply_to, good.email);
   assert.equal(sent.auth, "Bearer re_test");
+  assert.equal(sent.body.from, "Saif Portfolio <onboarding@resend.dev>");
   const fail = async () => new Response("{}", { status: 422 });
   assert.equal((await handleContact(post(good), env, fail)).status, 502);
 });
@@ -70,4 +71,10 @@ test("non-API paths are served from static assets", async () => {
   const res = await worker.fetch(new Request("https://x.dev/"), env2);
   assert.equal(await res.text(), "asset");
   assert.ok(isConfigured(env));
+});
+
+test("Pages Function delegates to the same handler", async () => {
+  const { onRequest } = await import("../functions/api/contact.js");
+  const res = await onRequest({ request: new Request(URL_), env: {} });
+  assert.deepEqual(await res.json(), { enabled: false });
 });

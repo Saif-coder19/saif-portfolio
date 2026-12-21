@@ -2,13 +2,18 @@
  * Cloudflare Worker for the portfolio.
  * Serves static assets from ./public and handles the contact form at /api/contact.
  *
- * Contact form secrets (set with `wrangler secret put`, never committed):
+ * The same handler also runs on Cloudflare Pages via functions/api/contact.js.
+ *
+ * Contact form secret (Cloudflare secret, never committed):
  *   RESEND_API_KEY  – Resend API key
- *   FROM_EMAIL      – verified sender, e.g. "Portfolio <hello@your-domain.com>"
- * Optional variable:
+ * Optional variables:
+ *   FROM_EMAIL      – sender. Defaults to Resend's shared test sender, which can
+ *                     only deliver to the Resend account owner's own address
+ *                     (fine when that account is saif.nizam2013@gmail.com).
  *   CONTACT_EMAIL   – destination (defaults to saif.nizam2013@gmail.com)
  */
 const DEFAULT_TO = "saif.nizam2013@gmail.com";
+const DEFAULT_FROM = "Saif Portfolio <onboarding@resend.dev>";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_MAX = 5;
@@ -28,7 +33,7 @@ export function clean(value, max) {
 }
 
 export function isConfigured(env) {
-  return Boolean(env && env.RESEND_API_KEY && env.FROM_EMAIL);
+  return Boolean(env && env.RESEND_API_KEY);
 }
 
 function rateLimited(ip, now = Date.now()) {
@@ -88,7 +93,7 @@ export async function handleContact(request, env, fetchImpl = fetch) {
       method: "POST",
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: env.FROM_EMAIL,
+        from: env.FROM_EMAIL || DEFAULT_FROM,
         to: [env.CONTACT_EMAIL || DEFAULT_TO],
         reply_to: v.email,
         subject: `Portfolio message from ${v.name}`,

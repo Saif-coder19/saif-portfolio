@@ -120,6 +120,7 @@ window.I18N = {
     "contact.title": "لنبنِ شيئًا معًا.",
     "contact.lede": "لديك فرصة عمل أو فكرة أو مشروع؟ يسعدني أن أسمع منك.",
     "contact.copy": "نسخ",
+    "contact.send": "أرسل لي بريدًا إلكترونيًا",
     "contact.copied": "تم النسخ",
     "form.name": "الاسم",
     "form.email": "البريد الإلكتروني",

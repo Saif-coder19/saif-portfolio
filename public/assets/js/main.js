@@ -300,7 +300,7 @@
   });
 
   // generic reveals
-  const revealEls = ".glass, .about-caption, .svc, .skill-tabs, .skill-panel, .tl, .edu, .sahm-copy > *, .focus li, .mail-row, .channels li, .contact .lede, .section-head .lede";
+  const revealEls = ".glass, .about-caption, .svc, .skill-tabs, .skill-panel, .tl, .edu, .sahm-copy > *, .focus li, .mail-row, .mail-btn, .channels li, .contact .lede, .section-head .lede";
   gsap.set(revealEls, { y: 40, opacity: 0 });
   ScrollTrigger.batch(revealEls, {
     start: "top 92%", once: true,
