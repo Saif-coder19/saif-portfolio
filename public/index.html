@@ -38,7 +38,7 @@
   <div class="progress" aria-hidden="true"><span></span></div>
 
   <header class="nav" id="top">
-    <a class="brand" href="#home" aria-label="Saif — home">
+    <a class="brand" href="#home" aria-label="Saif, home">
       <span class="brand-mark" aria-hidden="true">S</span>
       <span class="brand-word" dir="ltr">SAIF<i>.</i></span>
     </a>
@@ -94,7 +94,7 @@
         </div>
         <div class="hero-pitch">
           <p class="headline" data-i18n="hero.headline">“Engineering the Future, One Line at a Time.”</p>
-          <p class="intro" data-i18n="hero.intro">I design and build practical software — across web, backend, mobile and AI-powered integrations.</p>
+          <p class="intro" data-i18n="hero.intro">Software Engineering student building web apps, APIs and mobile apps, with a growing focus on AI integration and automation.</p>
           <a class="btn btn-primary magnetic" href="#contact"><span data-i18n="hero.cta">Get in touch</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </div>
@@ -105,24 +105,22 @@
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
         <div class="about-visual">
-          <div class="about-photo reveal-mask">
+          <figure class="about-photo">
             <picture>
-              <source type="image/avif" srcset="/assets/img/saif-secondary-480.avif 480w, /assets/img/saif-secondary-780.avif 780w" sizes="(max-width: 900px) 86vw, 40vw">
-              <img src="/assets/img/saif-secondary-780.webp" srcset="/assets/img/saif-secondary-480.webp 480w, /assets/img/saif-secondary-780.webp 780w" sizes="(max-width: 900px) 86vw, 40vw" width="780" height="976" loading="lazy" decoding="async" alt="Saif Nizam Alsadeq buttoning his suit jacket" data-i18n-alt="alt.secondary">
+              <source type="image/avif" srcset="/assets/img/saif-secondary-480.avif 480w, /assets/img/saif-secondary-780.avif 780w" sizes="(max-width: 900px) 92vw, 44vw">
+              <img src="/assets/img/saif-secondary-780.webp" srcset="/assets/img/saif-secondary-480.webp 480w, /assets/img/saif-secondary-780.webp 780w" sizes="(max-width: 900px) 92vw, 44vw" width="780" height="936" loading="lazy" decoding="async" alt="Saif Nizam Alsadeq buttoning his suit jacket" data-i18n-alt="alt.secondary">
             </picture>
-          </div>
-          <div class="about-orbit" aria-hidden="true"><span></span><span></span></div>
-          <p class="about-caption mono" data-i18n="about.caption">Saif · Software Engineer</p>
+          </figure>
         </div>
         <div class="about-copy">
-          <p class="eyebrow mono" data-i18n="about.eyebrow">01 — About me</p>
+          <p class="eyebrow mono" data-i18n="about.eyebrow">01 / About</p>
           <h2 class="display silver" id="about-title" data-split data-i18n="about.title">Hello, I'm Saif.</h2>
-          <div class="glass">
-            <p data-i18n="about.p1">I'm a Software Engineering student who enjoys designing and building practical digital solutions. I work across software development, web technologies, mobile applications and AI-powered integrations.</p>
-            <p data-i18n="about.p2">My focus is simple: turn ideas into useful, well-engineered experiences — clear in structure, reliable underneath, and pleasant to use.</p>
+          <div class="about-text">
+            <p data-i18n="about.p1">I study Software Engineering at Philadelphia University in Jordan and expect to graduate in 2027. Most of what I build uses Python and Django on the server, JavaScript in the browser and Flutter on mobile.</p>
+            <p data-i18n="about.p2">I like the parts of software people don't see: a sensible data model, an API that's easy to use and a deployment that just works. SAHM Technologies is the name I give to the software work I do outside university.</p>
             <dl class="facts">
               <div><dt data-i18n="about.f1k">Studying</dt><dd data-i18n="about.f1v">Software Engineering, Philadelphia University</dd></div>
-              <div><dt data-i18n="about.f2k">Founder</dt><dd data-i18n="about.f2v">SAHM Technologies — independent initiative</dd></div>
+              <div><dt data-i18n="about.f2k">Founder</dt><dd data-i18n="about.f2v">SAHM Technologies (independent initiative)</dd></div>
               <div><dt data-i18n="about.f3k">English</dt><dd data-i18n="about.f3v">Very good</dd></div>
             </dl>
           </div>
@@ -130,38 +128,30 @@
       </div>
     </section>
 
-    <!-- TICKER -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>Python</span><b>✦</b><span>Django</span><b>✦</b><span>JavaScript</span><b>✦</b><span>Flutter</span><b>✦</b><span>Dart</span><b>✦</b><span>REST APIs</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>Cloudflare Workers</span><b>✦</b><span>GitHub Actions</span><b>✦</b><span>C++</span><b>✦</b>
-        <span>Python</span><b>✦</b><span>Django</span><b>✦</b><span>JavaScript</span><b>✦</b><span>Flutter</span><b>✦</b><span>Dart</span><b>✦</b><span>REST APIs</span><b>✦</b><span>PostgreSQL</span><b>✦</b><span>Cloudflare Workers</span><b>✦</b><span>GitHub Actions</span><b>✦</b><span>C++</span><b>✦</b>
-      </div>
-    </div>
 
     <!-- APPROACH (pinned story) -->
     <section class="approach" id="approach" aria-labelledby="approach-title">
       <h2 class="sr" id="approach-title" data-i18n="approach.sr">How I work</h2>
       <div class="approach-stage">
         <div class="approach-bg" aria-hidden="true">
-          <div class="orbit o1"><i></i></div><div class="orbit o2"><i></i></div><div class="orbit o3"><i></i></div>
-          <span class="sphere s1"></span><span class="sphere s2"></span><span class="sphere s3"></span>
+          <div class="orbit o1"></div><div class="orbit o2"></div>
         </div>
-        <p class="approach-top mono"><span data-i18n="approach.k1">From idea to working software</span><span data-i18n="approach.k2">Designed &amp; built by Saif</span></p>
+        <p class="approach-top mono"><span data-i18n="approach.k1">How I approach a build</span><span class="approach-count" aria-hidden="true"><b data-step-count>01</b> / 03</span></p>
         <div class="steps">
           <article class="step is-active">
-            <p class="mono step-n" data-i18n="approach.n1">01 / Understand the problem</p>
+            <p class="mono step-n" data-i18n="approach.n1">Step one</p>
             <h3 class="mega" data-i18n="approach.t1">Understand.</h3>
-            <p data-i18n="approach.d1">Every useful product starts with a clear question: who is it for, and what should it do well?</p>
+            <p data-i18n="approach.d1">Start with who will use it and what it actually has to do.</p>
           </article>
           <article class="step">
-            <p class="mono step-n" data-i18n="approach.n2">02 / Engineer it properly</p>
-            <h3 class="mega" data-i18n="approach.t2">Engineer.</h3>
-            <p data-i18n="approach.d2">Clean structure, solid APIs and thoughtful interfaces — built to be maintained, not just shipped.</p>
+            <p class="mono step-n" data-i18n="approach.n2">Step two</p>
+            <h3 class="mega" data-i18n="approach.t2">Build.</h3>
+            <p data-i18n="approach.d2">Keep the structure simple, the API clear and the code easy to change later.</p>
           </article>
           <article class="step">
-            <p class="mono step-n" data-i18n="approach.n3">03 / Ship and improve</p>
-            <h3 class="mega" data-i18n="approach.t3">Deliver.</h3>
-            <p data-i18n="approach.d3">Deploy to the cloud, automate what repeats, and keep improving from real use.</p>
+            <p class="mono step-n" data-i18n="approach.n3">Step three</p>
+            <h3 class="mega" data-i18n="approach.t3">Ship.</h3>
+            <p data-i18n="approach.d3">Deploy it, automate the repetitive steps, then improve it based on how it's used.</p>
           </article>
         </div>
         <div class="approach-bar" aria-hidden="true"><span></span></div>
@@ -172,33 +162,33 @@
     <section class="services" id="services" aria-labelledby="services-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow mono" data-i18n="services.eyebrow">02 — The toolkit / what I build</p>
+          <p class="eyebrow mono" data-i18n="services.eyebrow">02 / What I build</p>
           <h2 class="display silver right" id="services-title" data-split data-i18n="services.title">What I do.</h2>
         </div>
         <ol class="svc-list">
           <li class="svc">
             <button class="svc-head" type="button" aria-expanded="false" aria-controls="svc-1"><span class="svc-n mono">01</span><span class="svc-t" data-i18n="svc.t1">Full-Stack Development</span><span class="svc-ico" aria-hidden="true"></span></button>
-            <div class="svc-body" id="svc-1"><div><p data-i18n="svc.d1">Connecting front end and back end into one coherent product — from the database and API to the interface people actually use.</p><ul class="tags"><li>Django</li><li>JavaScript</li><li>PostgreSQL</li></ul></div></div>
+            <div class="svc-body" id="svc-1"><div><p data-i18n="svc.d1">Taking a feature from the database to the screen: the data model, the API and the interface that uses it.</p><ul class="tags"><li>Django</li><li>JavaScript</li><li>PostgreSQL</li></ul></div></div>
           </li>
           <li class="svc">
             <button class="svc-head" type="button" aria-expanded="false" aria-controls="svc-2"><span class="svc-n mono">02</span><span class="svc-t" data-i18n="svc.t2">Web Development</span><span class="svc-ico" aria-hidden="true"></span></button>
-            <div class="svc-body" id="svc-2"><div><p data-i18n="svc.d2">Responsive, fast and accessible websites with careful layout, motion and attention to detail.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div></div>
+            <div class="svc-body" id="svc-2"><div><p data-i18n="svc.d2">Responsive sites in plain HTML, CSS and JavaScript that load quickly and work properly on phones.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div></div>
           </li>
           <li class="svc">
             <button class="svc-head" type="button" aria-expanded="false" aria-controls="svc-3"><span class="svc-n mono">03</span><span class="svc-t" data-i18n="svc.t3">Mobile Application Development</span><span class="svc-ico" aria-hidden="true"></span></button>
-            <div class="svc-body" id="svc-3"><div><p data-i18n="svc.d3">Cross-platform mobile apps with Flutter and Dart — one codebase, a native feel on Android and iOS.</p><ul class="tags"><li>Flutter</li><li>Dart</li></ul></div></div>
+            <div class="svc-body" id="svc-3"><div><p data-i18n="svc.d3">Cross-platform apps in Flutter and Dart, with one codebase for Android and iOS.</p><ul class="tags"><li>Flutter</li><li>Dart</li></ul></div></div>
           </li>
           <li class="svc">
             <button class="svc-head" type="button" aria-expanded="false" aria-controls="svc-4"><span class="svc-n mono">04</span><span class="svc-t" data-i18n="svc.t4">Backend &amp; API Development</span><span class="svc-ico" aria-hidden="true"></span></button>
-            <div class="svc-body" id="svc-4"><div><p data-i18n="svc.d4">Well-structured REST APIs and server logic with Django and Django REST Framework, backed by relational databases.</p><ul class="tags"><li>Django REST Framework</li><li>REST APIs</li><li>SQLite</li></ul></div></div>
+            <div class="svc-body" id="svc-4"><div><p data-i18n="svc.d4">REST APIs and server logic with Django and Django REST Framework, on SQLite or PostgreSQL.</p><ul class="tags"><li>Django REST Framework</li><li>REST APIs</li><li>SQLite</li></ul></div></div>
           </li>
           <li class="svc">
             <button class="svc-head" type="button" aria-expanded="false" aria-controls="svc-5"><span class="svc-n mono">05</span><span class="svc-t" data-i18n="svc.t5">AI Integration &amp; Automation</span><span class="svc-ico" aria-hidden="true"></span></button>
-            <div class="svc-body" id="svc-5"><div><p data-i18n="svc.d5">Bringing AI APIs into real workflows — assistants, smart features and automations that save time.</p><ul class="tags"><li>AI APIs</li><li>Prompt engineering</li><li>Automation</li></ul></div></div>
+            <div class="svc-body" id="svc-5"><div><p data-i18n="svc.d5">Connecting AI APIs to specific tasks, such as WhatsApp assistants, and automating steps that are done by hand.</p><ul class="tags"><li>AI APIs</li><li>Prompt engineering</li><li>Automation</li></ul></div></div>
           </li>
           <li class="svc">
             <button class="svc-head" type="button" aria-expanded="false" aria-controls="svc-6"><span class="svc-n mono">06</span><span class="svc-t" data-i18n="svc.t6">Custom Software Solutions</span><span class="svc-ico" aria-hidden="true"></span></button>
-            <div class="svc-body" id="svc-6"><div><p data-i18n="svc.d6">Tailored tools for a specific need — scoped carefully, built cleanly and deployed on modern cloud infrastructure.</p><ul class="tags"><li>Python</li><li>Cloudflare</li><li>GitHub Actions</li></ul></div></div>
+            <div class="svc-body" id="svc-6"><div><p data-i18n="svc.d6">Small tools built for one job, deployed on Cloudflare and updated through GitHub Actions.</p><ul class="tags"><li>Python</li><li>Cloudflare</li><li>GitHub Actions</li></ul></div></div>
           </li>
         </ol>
       </div>
@@ -208,9 +198,9 @@
     <section class="skills" id="skills" aria-labelledby="skills-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow mono" data-i18n="skills.eyebrow">03 — Skills</p>
+          <p class="eyebrow mono" data-i18n="skills.eyebrow">03 / Skills</p>
           <h2 class="display silver" id="skills-title" data-split data-i18n="skills.title">The stack.</h2>
-          <p class="lede" data-i18n="skills.lede">Technologies I learn and use while building — grouped by where they fit, not ranked by hype.</p>
+          <p class="lede" data-i18n="skills.lede">What I work with, grouped by where it fits in a project.</p>
         </div>
         <div class="skills-ui">
           <div class="skill-tabs" role="tablist" aria-label="Skill categories" data-i18n-aria="skills.tablist">
@@ -223,9 +213,6 @@
             <button role="tab" aria-selected="false" aria-controls="sk-panel" data-cat="6" tabindex="-1"><span class="mono">07</span><span data-i18n="sk.c6">Tools</span></button>
           </div>
           <div class="skill-panel" id="sk-panel" role="tabpanel" aria-live="polite">
-            <div class="constellation" aria-hidden="true">
-              <span class="ring r1"></span><span class="ring r2"></span><span class="core"></span>
-            </div>
             <p class="sk-note" data-sk-note></p>
             <ul class="sk-nodes" data-sk-nodes></ul>
           </div>
@@ -237,7 +224,7 @@
     <section class="journey" id="journey" aria-labelledby="journey-title">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow mono" data-i18n="journey.eyebrow">04 — Experience &amp; leadership</p>
+          <p class="eyebrow mono" data-i18n="journey.eyebrow">04 / Experience &amp; leadership</p>
           <h2 class="display silver" id="journey-title" data-split data-i18n="journey.title">The journey.</h2>
         </div>
         <ol class="timeline">
@@ -246,7 +233,7 @@
             <div class="tl-body">
               <p class="tl-role mono" data-i18n="tl.r1">Founder</p>
               <h3 data-i18n="tl.o1">SAHM Technologies</h3>
-              <p data-i18n="tl.d1">Founded an independent technology initiative focused on software and digital solutions — web, mobile, WhatsApp AI assistants and automation.</p>
+              <p data-i18n="tl.d1">My independent technology initiative for web, mobile, WhatsApp AI assistant and automation work.</p>
               <ul class="tags"><li data-i18n="tl.k1a">Product thinking</li><li data-i18n="tl.k1b">Software development</li><li data-i18n="tl.k1c">Ownership</li></ul>
             </div>
             <a class="tl-link" href="#sahm" aria-label="More about SAHM Technologies" data-i18n-aria="tl.more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
@@ -256,7 +243,7 @@
             <div class="tl-body">
               <p class="tl-role mono" data-i18n="tl.r2">Co-Founder</p>
               <h3>BitBugIT</h3>
-              <p data-i18n="tl.d2">Co-founding experience focused on turning technology ideas into practical digital solutions and collaborating on product direction.</p>
+              <p data-i18n="tl.d2">Co-founded BitBugIT and worked on turning technology ideas into practical digital solutions and on product direction.</p>
               <ul class="tags"><li data-i18n="tl.k2a">Collaboration</li><li data-i18n="tl.k2b">Product direction</li></ul>
             </div>
           </li>
@@ -265,7 +252,7 @@
             <div class="tl-body">
               <p class="tl-role mono" data-i18n="tl.r3">Marketing Member</p>
               <h3>AIESEC</h3>
-              <p data-i18n="tl.d3">Building communication, teamwork, outreach and marketing skills inside a collaborative, international student organization.</p>
+              <p data-i18n="tl.d3">Member of the marketing team in AIESEC, the international student organization, working on outreach and communication.</p>
               <ul class="tags"><li data-i18n="tl.k3a">Communication</li><li data-i18n="tl.k3b">Teamwork</li><li data-i18n="tl.k3c">Marketing</li></ul>
             </div>
           </li>
@@ -282,7 +269,7 @@
             <strong>2027</strong>
           </div>
           <ul class="edu-learn">
-            <li><span class="mono" data-i18n="edu.l1k">In progress</span><p data-i18n="edu.l1">Meta Full-Stack Developer — Professional Certificate pathway</p></li>
+            <li><span class="mono" data-i18n="edu.l1k">In progress</span><p data-i18n="edu.l1">Meta Full-Stack Developer Professional Certificate</p></li>
             <li><span class="mono" data-i18n="edu.l2k">Coursework</span><p data-i18n="edu.l2">Flutter &amp; mobile development with Dart</p></li>
           </ul>
         </div>
@@ -293,20 +280,20 @@
     <section class="sahm" id="sahm" aria-labelledby="sahm-title">
       <div class="sahm-bg" aria-hidden="true"><div class="aurora"></div></div>
       <div class="wrap">
-        <p class="eyebrow mono" data-i18n="sahm.eyebrow">05 — Founder</p>
+        <p class="eyebrow mono" data-i18n="sahm.eyebrow">05 / Founder</p>
         <h2 class="sahm-word" id="sahm-title"><span class="sr" data-i18n="sahm.sr">SAHM Technologies</span><span aria-hidden="true">SAHM</span></h2>
         <div class="sahm-grid">
           <div class="sahm-copy">
-            <p class="sahm-lead" data-i18n="sahm.lead">An independent technology initiative I founded to design and build useful software.</p>
-            <p data-i18n="sahm.p1">SAHM Technologies is my personal technology brand — the name under which I take on software and digital-solution work. It is an independent initiative, not a registered company, and I lead it as its founder.</p>
-            <p class="badge mono"><span class="dot"></span><span data-i18n="sahm.badge">Independent initiative · Founder-led</span></p>
+            <p class="sahm-lead" data-i18n="sahm.lead">The name I use for my independent software work.</p>
+            <p data-i18n="sahm.p1">SAHM Technologies is my personal technology brand. It's an independent initiative, not a registered company. I founded it and run it myself, and it covers the areas listed here.</p>
+            <p class="badge mono"><span class="dot"></span><span data-i18n="sahm.badge">Independent initiative · Not a registered company</span></p>
           </div>
           <ul class="focus">
-            <li><span class="mono">A</span><span data-i18n="sahm.f1">Web Development</span></li>
-            <li><span class="mono">B</span><span data-i18n="sahm.f2">Mobile Application Development</span></li>
-            <li><span class="mono">C</span><span data-i18n="sahm.f3">WhatsApp AI Assistants</span></li>
-            <li><span class="mono">D</span><span data-i18n="sahm.f4">AI Integration &amp; Automation</span></li>
-            <li><span class="mono">E</span><span data-i18n="sahm.f5">Custom Software Solutions</span></li>
+            <li><span class="mono">01</span><span data-i18n="sahm.f1">Web Development</span></li>
+            <li><span class="mono">02</span><span data-i18n="sahm.f2">Mobile Application Development</span></li>
+            <li><span class="mono">03</span><span data-i18n="sahm.f3">WhatsApp AI Assistants</span></li>
+            <li><span class="mono">04</span><span data-i18n="sahm.f4">AI Integration &amp; Automation</span></li>
+            <li><span class="mono">05</span><span data-i18n="sahm.f5">Custom Software Solutions</span></li>
           </ul>
         </div>
       </div>
@@ -315,11 +302,11 @@
     <!-- CONTACT -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <p class="eyebrow mono" data-i18n="contact.eyebrow">06 — Let's collaborate</p>
-        <h2 class="display huge silver" id="contact-title" data-split data-i18n="contact.title">Let's build something.</h2>
+        <p class="eyebrow mono" data-i18n="contact.eyebrow">06 / Contact</p>
+        <h2 class="display huge silver" id="contact-title" data-split data-i18n="contact.title">Get in touch.</h2>
         <div class="contact-grid">
           <div class="contact-main">
-            <p class="lede" data-i18n="contact.lede">Have a role, an idea or a project in mind? I'd be glad to hear from you.</p>
+            <p class="lede" data-i18n="contact.lede">For roles, collaborations or questions about a project, email is the quickest way to reach me.</p>
             <div class="mail-row">
               <a class="mail" href="mailto:saif.nizam2013@gmail.com">saif.nizam2013@gmail.com</a>
               <button class="copy mono" type="button" data-copy="saif.nizam2013@gmail.com"><span data-i18n="contact.copy">Copy</span></button>

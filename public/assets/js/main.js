@@ -183,7 +183,7 @@
 
   /* pause decorative CSS loops when off-screen or when the tab is hidden */
   const animIO = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle("anim-off", !en.isIntersecting)), { rootMargin: "100px 0px" });
-  $$(".hero, .about, .ticker, .approach-stage, .skills, .sahm").forEach((el) => animIO.observe(el));
+  $$(".hero, .approach-stage, .sahm").forEach((el) => animIO.observe(el));
   document.addEventListener("visibilitychange", () => doc.classList.toggle("tab-hidden", document.hidden));
 
   const links = $$(".nav-links a");
@@ -300,7 +300,7 @@
   });
 
   // generic reveals
-  const revealEls = ".glass, .about-caption, .svc, .skill-tabs, .skill-panel, .tl, .edu, .sahm-copy > *, .focus li, .mail-row, .mail-btn, .channels li, .contact .lede, .section-head .lede";
+  const revealEls = ".about-text, .svc, .skill-tabs, .skill-panel, .tl, .edu, .sahm-copy > *, .focus li, .mail-row, .mail-btn, .channels li, .contact .lede, .section-head .lede";
   gsap.set(revealEls, { y: 40, opacity: 0 });
   ScrollTrigger.batch(revealEls, {
     start: "top 92%", once: true,
@@ -318,11 +318,13 @@
   const steps = $$(".step");
   let active = 0;
   const approachBar = $(".approach-bar span");
+  const stepCount = $("[data-step-count]");
   function showStep(i) {
     if (i === active) return;
     const prev = steps[active], next = steps[i], dir = i > active ? 1 : -1;
     active = i;
     steps.forEach((s, j) => s.classList.toggle("is-active", j === i));
+    if (stepCount) stepCount.textContent = "0" + (i + 1);
     gsap.killTweensOf([prev, next]);
     gsap.to(prev, { autoAlpha: 0, y: -60 * dir, scale: .96, duration: .6, ease: "power3.in" });
     gsap.fromTo(next, { autoAlpha: 0, y: 80 * dir, scale: 1.04 }, { autoAlpha: 1, y: 0, scale: 1, duration: .9, ease: "expo.out", delay: .15 });
@@ -335,11 +337,6 @@
       approachBar.style.transform = `scaleX(${self.progress})`;
       showStep(Math.min(steps.length - 1, Math.floor(self.progress * steps.length * .999)));
     }
-  });
-  mm.add(desktop, () => {
-    gsap.timeline({ scrollTrigger: { trigger: ".approach", start: "top bottom", end: "bottom top", scrub: .4 } })
-      .to(".sphere.s1", { y: -160, ease: "none" }, 0)
-      .to(".sphere.s2", { y: 120, ease: "none" }, 0);
   });
 
 
