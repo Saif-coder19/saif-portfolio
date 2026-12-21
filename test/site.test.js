@@ -22,7 +22,7 @@ test("every local asset referenced by index.html exists", () => {
 
 test("both supplied photos are used on the page", () => {
   assert.match(html, /saif-portrait-707\.(webp|avif)/);
-  assert.match(html, /saif-secondary-600\.(webp|avif)/);
+  assert.match(html, /saif-secondary-725\.(webp|avif)/);
 });
 
 test("CSP hash matches the inline head script", () => {
