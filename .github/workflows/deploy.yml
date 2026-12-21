@@ -37,13 +37,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Deploy to Cloudflare Pages (primary — saif-alsadeq.pages.dev)
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=saif-alsadeq --branch=main --commit-dirty=true
-      - name: Deploy to Cloudflare Worker (previous workers.dev address)
+      - name: Deploy to Cloudflare Worker (workers.dev fallback)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
