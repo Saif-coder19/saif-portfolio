@@ -21,8 +21,8 @@ test("every local asset referenced by index.html exists", () => {
 });
 
 test("both supplied photos are used on the page", () => {
-  assert.match(html, /saif-portrait-707\.webp/);
-  assert.match(html, /saif-secondary-800\.webp/);
+  assert.match(html, /saif-portrait-707\.(webp|avif)/);
+  assert.match(html, /saif-secondary-780\.(webp|avif)/);
 });
 
 test("CSP hash matches the inline head script", () => {

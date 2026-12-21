@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="/assets/img/saif-portrait-707.webp" imagesrcset="/assets/img/saif-portrait-480.webp 480w, /assets/img/saif-portrait-707.webp 707w" imagesizes="(max-width: 700px) 92vw, 40vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" href="/assets/img/saif-portrait-707.avif" imagesrcset="/assets/img/saif-portrait-480.avif 480w, /assets/img/saif-portrait-707.avif 707w" imagesizes="(max-width: 700px) 92vw, 42vw" fetchpriority="high">
   <link rel="stylesheet" href="/assets/css/main.css">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Saif Nizam Alsadeq","jobTitle":"Software Engineer","url":"https://saif-portfolio.saif-nizam2013.workers.dev/","image":"https://saif-portfolio.saif-nizam2013.workers.dev/assets/img/saif-portrait-707.webp","email":"mailto:saif.nizam2013@gmail.com","alumniOf":{"@type":"CollegeOrUniversity","name":"Philadelphia University"},"sameAs":["https://www.linkedin.com/in/saif-alsadeq-155b06357/","https://github.com/Saif-coder19"]}
@@ -81,7 +81,10 @@
         <span class="hero-word" aria-hidden="true"><span class="hw-in">SAIF</span></span>
       </h1>
       <figure class="hero-portrait">
-        <img src="/assets/img/saif-portrait-707.webp" srcset="/assets/img/saif-portrait-480.webp 480w, /assets/img/saif-portrait-707.webp 707w" sizes="(max-width: 700px) 92vw, 40vw" width="707" height="1206" alt="Saif Nizam Alsadeq in a black suit and tie" data-i18n-alt="alt.portrait" fetchpriority="high" decoding="async">
+        <picture>
+          <source type="image/avif" srcset="/assets/img/saif-portrait-480.avif 480w, /assets/img/saif-portrait-707.avif 707w" sizes="(max-width: 700px) 92vw, 42vw">
+          <img src="/assets/img/saif-portrait-707.webp" srcset="/assets/img/saif-portrait-480.webp 480w, /assets/img/saif-portrait-707.webp 707w" sizes="(max-width: 700px) 92vw, 42vw" width="707" height="1206" alt="Saif Nizam Alsadeq in a black suit and tie" data-i18n-alt="alt.portrait" fetchpriority="high" decoding="async">
+        </picture>
       </figure>
       <div class="hero-meta">
         <div class="hero-role">
@@ -103,7 +106,10 @@
       <div class="wrap about-grid">
         <div class="about-visual">
           <div class="about-photo reveal-mask">
-            <img src="/assets/img/saif-secondary-800.webp" srcset="/assets/img/saif-secondary-480.webp 480w, /assets/img/saif-secondary-800.webp 800w" sizes="(max-width: 900px) 86vw, 40vw" width="800" height="926" loading="lazy" decoding="async" alt="Saif Nizam Alsadeq buttoning his suit jacket" data-i18n-alt="alt.secondary">
+            <picture>
+              <source type="image/avif" srcset="/assets/img/saif-secondary-480.avif 480w, /assets/img/saif-secondary-780.avif 780w" sizes="(max-width: 900px) 86vw, 40vw">
+              <img src="/assets/img/saif-secondary-780.webp" srcset="/assets/img/saif-secondary-480.webp 480w, /assets/img/saif-secondary-780.webp 780w" sizes="(max-width: 900px) 86vw, 40vw" width="780" height="976" loading="lazy" decoding="async" alt="Saif Nizam Alsadeq buttoning his suit jacket" data-i18n-alt="alt.secondary">
+            </picture>
           </div>
           <div class="about-orbit" aria-hidden="true"><span></span><span></span></div>
           <p class="about-caption mono" data-i18n="about.caption">Saif · Software Engineer</p>
@@ -364,7 +370,6 @@
 
   <script src="/assets/vendor/gsap.min.js" defer></script>
   <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/js/i18n.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
 </body>

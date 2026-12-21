@@ -137,22 +137,15 @@
   const menu = $("#mobile-menu");
   function setMenu(open) {
     menuBtn.setAttribute("aria-expanded", String(open));
-    if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add("open")); document.body.style.overflow = "hidden"; lenis && lenis.stop(); }
-    else { menu.classList.remove("open"); menu.hidden = true; document.body.style.overflow = ""; lenis && lenis.start(); }
+    if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add("open")); document.body.style.overflow = "hidden"; }
+    else { menu.classList.remove("open"); menu.hidden = true; document.body.style.overflow = ""; }
   }
   menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
 
   $("[data-lang-toggle]").addEventListener("click", () => applyLang(lang === "ar" ? "en" : "ar", true));
 
-  /* ---------------- smooth scroll ---------------- */
-  let lenis = null;
-  if (motion && window.Lenis) {
-    lenis = new window.Lenis({ duration: 1.15, smoothWheel: true });
-    lenis.on("scroll", window.ScrollTrigger.update);
-    window.gsap.ticker.add((time) => lenis.raf(time * 1000));
-    window.gsap.ticker.lagSmoothing(0);
-  }
+  /* ---------------- anchor scrolling (native, no scroll-jacking) ---------------- */
   $$('a[href^="#"]').forEach((a) => {
     a.addEventListener("click", (e) => {
       const id = a.getAttribute("href");
@@ -160,8 +153,8 @@
       if (!target) return;
       e.preventDefault();
       if (!menu.hidden) setMenu(false);
-      if (lenis) lenis.scrollTo(id === "#home" ? 0 : target, { offset: id === "#home" ? 0 : -10 });
-      else (id === "#home" ? window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }) : target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }));
+      if (id === "#home") window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      else target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
       if (id !== "#home" && target.tabIndex < 0) { target.setAttribute("tabindex", "-1"); }
       target.focus && target.focus({ preventScroll: true });
     });
@@ -169,18 +162,29 @@
 
   /* nav state + progress */
   const bar = $(".progress span");
-  let lastY = 0;
-  function onScroll() {
+  let lastY = 0, maxScroll = 1, ticking = false, scrolled = null, hidden = false;
+  const measure = () => { maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+  function update() {
+    ticking = false;
     const y = window.scrollY;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    nav.classList.toggle("scrolled", y > 40);
-    nav.classList.toggle("hide", y > 500 && y > lastY + 4 && menu.hidden);
-    if (y < lastY - 4) nav.classList.remove("hide");
+    bar.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
+    const s = y > 40;
+    if (s !== scrolled) { scrolled = s; nav.classList.toggle("scrolled", s); }
+    const d = y - lastY; // big jumps (anchor links, restored scroll) do not hide the nav
+    const h = y > 500 && d > 4 && d < 250 && menu.hidden && performance.now() > 2000 ? true : (d < -4 ? false : hidden);
+    if (h !== hidden) { hidden = h; nav.classList.toggle("hide", h); }
     lastY = y;
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener("resize", measure, { passive: true });
+  window.addEventListener("load", measure);
+  new ResizeObserver(measure).observe(document.body);
+  lastY = window.scrollY; measure(); update();
+
+  /* pause decorative CSS loops when off-screen or when the tab is hidden */
+  const animIO = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle("anim-off", !en.isIntersecting)), { rootMargin: "100px 0px" });
+  $$(".hero, .about, .ticker, .approach-stage, .skills, .sahm").forEach((el) => animIO.observe(el));
+  document.addEventListener("visibilitychange", () => doc.classList.toggle("tab-hidden", document.hidden));
 
   const links = $$(".nav-links a");
   const io = new IntersectionObserver((entries) => {
@@ -252,21 +256,29 @@
     .from(".hero-portrait", { y: 120, opacity: 0, duration: 1.6 }, "-=1.3")
     .from([".hero-kicker", ".hero-role > *", ".hero-pitch > *", ".scroll-cue"], { y: 24, opacity: 0, duration: 1, stagger: .06 }, "-=1.1");
 
-  // hero scroll parallax
-  gsap.to(".hero-word", { yPercent: 30, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-  gsap.to(".hero-portrait", { y: 80, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
-  gsap.to(".rings", { scale: 1.2, opacity: .3, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+  const mm = gsap.matchMedia();
+  const desktop = "(min-width: 901px) and (pointer: fine)";
 
-  // hero pointer parallax (fine pointers only)
-  if (window.matchMedia("(pointer: fine)").matches) {
+  // hero scroll parallax: one scrubbed timeline, desktop only
+  mm.add(desktop, () => {
+    gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .4 } })
+      .to(".hero-word", { yPercent: 24, ease: "none" }, 0)
+      .to(".hero-portrait", { y: 70, ease: "none" }, 0);
+  });
+
+  // hero pointer parallax (fine pointers only, ignored while the hero is off-screen)
+  if (window.matchMedia(desktop).matches) {
     const hero = $(".hero");
     const qx = gsap.quickTo(".hero-portrait img", "x", { duration: .9, ease: "power3" });
     const qw = gsap.quickTo(".hw-in", "x", { duration: 1.2, ease: "power3" });
     const qg = gsap.quickTo(".g1", "x", { duration: 1.6, ease: "power3" });
+    let heroVisible = true;
+    new IntersectionObserver(([en]) => { heroVisible = en.isIntersecting; }).observe(hero);
     hero.addEventListener("pointermove", (e) => {
+      if (!heroVisible) return;
       const nx = e.clientX / innerWidth - .5;
       qx(nx * 18); qw(nx * -36); qg(nx * 60);
-    });
+    }, { passive: true });
     // magnetic buttons
     $$(".magnetic").forEach((b) => {
       const mx = gsap.quickTo(b, "x", { duration: .5, ease: "power3" });
@@ -288,24 +300,24 @@
   });
 
   // generic reveals
-  const revealGroups = [".glass", ".about-caption", ".svc", ".skill-tabs", ".skill-panel", ".tl", ".edu", ".sahm-copy > *", ".focus li", ".mail-row", ".channels li", ".contact .lede", ".section-head .lede"];
-  revealGroups.forEach((sel) => {
-    $$(sel).forEach((el) => {
-      gsap.fromTo(el, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 90%", once: true } });
-    });
+  const revealEls = ".glass, .about-caption, .svc, .skill-tabs, .skill-panel, .tl, .edu, .sahm-copy > *, .focus li, .mail-row, .channels li, .contact .lede, .section-head .lede";
+  gsap.set(revealEls, { y: 40, opacity: 0 });
+  ScrollTrigger.batch(revealEls, {
+    start: "top 92%", once: true,
+    onEnter: (batch) => gsap.to(batch, { y: 0, opacity: 1, duration: 1, ease: "expo.out", stagger: .07, overwrite: true, clearProps: "transform" })
   });
 
   // about image mask reveal + parallax
-  gsap.to(".about-photo", { clipPath: "inset(0% 0 0 0 round 28px)", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".about-photo", start: "top 80%", once: true } });
-  gsap.fromTo(".about-photo img", { yPercent: 8, scale: 1.08 }, { yPercent: -2, scale: 1, ease: "none", scrollTrigger: { trigger: ".about", start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.fromTo(".about-photo", { y: 60, autoAlpha: 0, scale: .96 }, { y: 0, autoAlpha: 1, scale: 1, duration: 1.4, ease: "expo.out", scrollTrigger: { trigger: ".about-photo", start: "top 85%", once: true } });
+  gsap.fromTo(".about-photo img", { scale: 1.08 }, { scale: 1, duration: 1.8, ease: "expo.out", scrollTrigger: { trigger: ".about-photo", start: "top 85%", once: true } });
 
   // SAHM wordmark
   gsap.fromTo(".sahm-word span[aria-hidden]", { xPercent: -8, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: ".sahm", start: "top 70%", once: true } });
-  gsap.to(".aurora", { yPercent: -15, ease: "none", scrollTrigger: { trigger: ".sahm", start: "top bottom", end: "bottom top", scrub: true } });
 
   // approach pinned story
   const steps = $$(".step");
   let active = 0;
+  const approachBar = $(".approach-bar span");
   function showStep(i) {
     if (i === active) return;
     const prev = steps[active], next = steps[i], dir = i > active ? 1 : -1;
@@ -320,16 +332,16 @@
   ScrollTrigger.create({
     trigger: ".approach-stage", start: "top top", end: "+=" + Math.round(innerHeight * 2.2), pin: true, anticipatePin: 1,
     onUpdate: (self) => {
-      $(".approach-bar span").style.transform = `scaleX(${self.progress})`;
+      approachBar.style.transform = `scaleX(${self.progress})`;
       showStep(Math.min(steps.length - 1, Math.floor(self.progress * steps.length * .999)));
     }
   });
-  gsap.to(".sphere.s1", { y: -160, ease: "none", scrollTrigger: { trigger: ".approach", start: "top bottom", end: "bottom top", scrub: true } });
-  gsap.to(".sphere.s2", { y: 120, ease: "none", scrollTrigger: { trigger: ".approach", start: "top bottom", end: "bottom top", scrub: true } });
+  mm.add(desktop, () => {
+    gsap.timeline({ scrollTrigger: { trigger: ".approach", start: "top bottom", end: "bottom top", scrub: .4 } })
+      .to(".sphere.s1", { y: -160, ease: "none" }, 0)
+      .to(".sphere.s2", { y: 120, ease: "none" }, 0);
+  });
 
-  // ticker speed on scroll velocity
-  const track = $(".ticker-track");
-  ScrollTrigger.create({ trigger: ".ticker", start: "top bottom", end: "bottom top", onUpdate: (s) => { track.style.animationDuration = Math.max(14, 40 - Math.abs(s.getVelocity()) / 80) + "s"; } });
 
   window.addEventListener("load", () => ScrollTrigger.refresh());
 })();
