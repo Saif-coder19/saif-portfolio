@@ -42,8 +42,6 @@ window.I18N = {
     "about.f1v": "هندسة البرمجيات، جامعة فيلادلفيا",
     "about.f2k": "مؤسس",
     "about.f2v": "SAHM Technologies (مبادرة مستقلة)",
-    "about.f3k": "الإنجليزية",
-    "about.f3v": "جيدة جدًا",
 
     "approach.sr": "كيف أعمل",
     "approach.k1": "كيف أتعامل مع أي مشروع",
