@@ -1,7 +1,7 @@
 # Saif Nizam Alsadeq — Portfolio
 
 Personal portfolio of **Saif Nizam Alsadeq**, Software Engineer and Founder of SAHM Technologies.
-Live: https://saif-alsadeq.pages.dev
+Live: https://saifalsadeq.pages.dev
 
 ## Stack
 - Static site in `public/` (HTML, CSS, vanilla JS) with GSAP + ScrollTrigger and Lenis for motion, served as Worker static assets.
@@ -17,18 +17,18 @@ npm test        # worker + site checks (assets exist, CSP hash, Arabic coverage)
 ```
 
 ## Deploy
-Pushing to `main` runs tests, then GitHub Actions deploys to:
-- **Cloudflare Pages** project `saif-alsadeq` → https://saif-alsadeq.pages.dev (primary). `functions/api/contact.js` runs the contact form.
-- The older Worker `saif-portfolio` (workers.dev) with the same files, kept as a fallback.
-
-Secrets: `CLOUDFLARE_API_TOKEN` (Workers + Pages edit), `CLOUDFLARE_ACCOUNT_ID`.
+- **Primary:** Cloudflare Pages project `saifalsadeq` → https://saifalsadeq.pages.dev. It is linked to this
+  GitHub repo, so Cloudflare deploys every push to `main` itself (no build command, output `public/`).
+  `functions/api/contact.js` runs the contact form.
+- **Fallback:** GitHub Actions runs the tests and deploys the Worker `saif-portfolio` (workers.dev)
+  with the same files (secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`).
 
 ## Contact form
 The form only appears when `RESEND_API_KEY` is set; otherwise visitors see the direct contact links and the "Send Me an Email" button.
 Messages go to `saif.nizam2013@gmail.com`. Without a verified domain the sender is Resend's `onboarding@resend.dev`,
 which only delivers to the Resend account owner's address — so create the Resend account with saif.nizam2013@gmail.com.
-Set the key as an encrypted secret on the Pages project (Workers & Pages → saif-alsadeq → Settings → Variables and Secrets),
-or `npx wrangler pages secret put RESEND_API_KEY --project-name=saif-alsadeq`. Optional: `FROM_EMAIL` once you verify a domain.
+Set the key as an encrypted secret on the Pages project (Workers & Pages → saifalsadeq → Settings → Variables and Secrets),
+or `npx wrangler pages secret put RESEND_API_KEY --project-name=saifalsadeq`. Optional: `FROM_EMAIL` once you verify a domain.
 
 ## Editing notes
 - If you change the small inline `<script>` in `index.html`, update its `sha256` in `public/_headers` (the test will tell you).
