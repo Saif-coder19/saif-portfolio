@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saif-portfolio.saif-nizam2013.workers.dev/sitemap.xml
